@@ -71,8 +71,8 @@ def classifier(name: str, value: float, class_weight: str | None = None, weights
     raise ValueError(f'Modelo desconocido: {name}')
 
 
-def vectorizer(method: str, ngrams: int, min_df=1, max_df=1.0) -> TfidfVectorizer:
-    return TfidfVectorizer(tokenizer=SpanishTokenizer(method), token_pattern=None,
+def vectorizer(method: str, ngrams: int, min_df=1, max_df=1.0, fold_accents: bool = False) -> TfidfVectorizer:
+    return TfidfVectorizer(tokenizer=SpanishTokenizer(method, fold_accents=fold_accents), token_pattern=None,
                            lowercase=False, ngram_range=(1, ngrams), min_df=min_df, max_df=max_df)
 
 
@@ -203,9 +203,10 @@ def out_of_fold(config: dict, transformed, labels, folds) -> np.ndarray:
     return predicted
 
 
-def build_model(config: dict) -> Pipeline:
+def build_model(config: dict, fold_accents: bool = False) -> Pipeline:
     return Pipeline([('tfidf', vectorizer(config['method'], config['ngrams'], config.get('min_df', 1),
-                                          config.get('max_df', 1.0))),
+                                          config.get('max_df', 1.0),
+                                          fold_accents=config.get('fold_accents', fold_accents))),
                      ('classifier', make_estimator(config))])
 
 
@@ -226,7 +227,7 @@ def measure_cost(model: Pipeline, texts: list[str]) -> dict:
 
 
 def finalists(results: list[dict], selected: dict, train_texts, train_labels, eval_sets: dict,
-              n_splits: int = 3) -> tuple[dict, dict]:
+              n_splits: int = 3, fold_accents: bool = False) -> tuple[dict, dict]:
     """Mejor configuración de cada modelo con métricas completas.
 
     Para el modelo de la familia elegida se usa la configuración seleccionada (la que se despliega);
@@ -247,9 +248,9 @@ def finalists(results: list[dict], selected: dict, train_texts, train_labels, ev
         oof = None
         if folds is not None:
             if config['method'] not in cache:
-                cache[config['method']] = pretokenize(train_texts, config['method'])
+                cache[config['method']] = pretokenize(train_texts, config['method'], fold_accents=fold_accents)
             oof = out_of_fold(config, cache[config['method']], labels, folds)
-        model = build_model(config)
+        model = build_model(config, fold_accents=fold_accents)
         started = time.perf_counter()
         with warnings.catch_warnings():
             warnings.simplefilter('error', ConvergenceWarning)
@@ -278,8 +279,8 @@ def make_folds(texts, labels, n_splits: int = 3, groups=None):
     return list(cv.split(texts, labels, groups))
 
 
-def pretokenize(texts, method: str):
-    tokenizer = SpanishTokenizer(method)
+def pretokenize(texts, method: str, fold_accents: bool = False):
+    tokenizer = SpanishTokenizer(method, fold_accents=fold_accents)
     cache = {}
     for text in texts:
         if text not in cache:
@@ -308,7 +309,8 @@ def finish(result: dict, n_splits: int) -> None:
 
 
 def compare(train_texts: list[str], train_labels: list[str], n_splits: int = 3,
-            grid: dict | None = None, timings: dict | None = None, groups=None) -> list[dict]:
+            grid: dict | None = None, timings: dict | None = None, groups=None,
+            fold_accents: bool = False) -> list[dict]:
     labels = np.asarray(train_labels)
     if set(labels) != set(LABELS) or min(Counter(labels).values()) < n_splits:
         raise ValueError('Entrenamiento debe contener las seis clases con suficientes filas para CV.')
@@ -320,7 +322,7 @@ def compare(train_texts: list[str], train_labels: list[str], n_splits: int = 3,
         started = time.perf_counter()
         try:
             print(f'Procesando {method}...', flush=True)
-            transformed = pretokenize(train_texts, method)
+            transformed = pretokenize(train_texts, method, fold_accents=fold_accents)
         except Exception as exc:
             for k, result in results.items():
                 if k[0] == method:
@@ -351,11 +353,11 @@ def compare(train_texts: list[str], train_labels: list[str], n_splits: int = 3,
     return list(results.values())
 
 
-def tfidf_sweep(train_texts, train_labels, base: dict, n_splits: int = 3) -> list[dict]:
+def tfidf_sweep(train_texts, train_labels, base: dict, n_splits: int = 3, fold_accents: bool = False) -> list[dict]:
     """Barrido pequeño de min_df/max_df solo para la configuración elegida."""
     labels = np.asarray(train_labels)
     folds = make_folds(train_texts, labels, n_splits)
-    transformed = pretokenize(train_texts, base['method'])
+    transformed = pretokenize(train_texts, base['method'], fold_accents=fold_accents)
     rows = []
     for min_df in TFIDF_GRID['min_df']:
         for max_df in TFIDF_GRID['max_df']:
@@ -402,14 +404,14 @@ def read_intents(path: Path) -> list[str]:
         return [r['intent'] or r['text'] for r in reader]
 
 
-def grouped_sensitivity(train_texts, train_labels, intents, results: list[dict]) -> dict:
+def grouped_sensitivity(train_texts, train_labels, intents, results: list[dict], fold_accents: bool = False) -> dict:
     """CV agrupado por intención SID: mucho más estricto que el CV principal (intenciones nunca vistas)."""
     finalists = [r for r in (best_by_mean([x for x in results if x['model'] == m]) for m in MODELS) if r]
     labels = np.asarray(train_labels)
     folds = make_folds(train_texts, labels, 3, intents)
     output = []
     for base in finalists:
-        transformed = pretokenize(train_texts, base['method'])
+        transformed = pretokenize(train_texts, base['method'], fold_accents=fold_accents)
         scores, errors = [], []
         for fold, (train_idx, val_idx) in enumerate(folds, 1):
             try:
@@ -438,13 +440,18 @@ def main() -> None:
                         help='Conjunto simulado con IA evaluado de forma exploratoria (no selecciona)')
     parser.add_argument('--grouped-cv', action='store_true',
                         help='Añade un análisis de sensibilidad con CV agrupado por intención SID')
+    parser.add_argument('--fold-accents', action='store_true',
+                        help='Activa plegado de tildes en SpanishTokenizer (v4; desactivado por defecto para v3)')
     args = parser.parse_args()
     if (args.output_dir / 'pipeline.joblib').exists() and not args.overwrite:
         raise SystemExit(f'{args.output_dir}/pipeline.joblib ya existe; usa otro --output-dir o --overwrite.')
     train_path, val_path = args.data_dir / 'train.csv', args.data_dir / 'validation.csv'
     train_texts, train_labels = load_data(train_path)
     timings: dict = {}
-    results = compare(train_texts, train_labels, timings=timings)
+    compare_kwargs: dict = {'timings': timings}
+    if args.fold_accents:
+        compare_kwargs['fold_accents'] = True
+    results = compare(train_texts, train_labels, **compare_kwargs)
     valid = valid_results(results)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     if not valid:
@@ -455,9 +462,9 @@ def main() -> None:
     print('Configuración seleccionada:', best, flush=True)
     tfidf_params, sweep = dict(DEFAULT_TFIDF), None
     if args.tfidf_grid:
-        sweep = tfidf_sweep(train_texts, train_labels, best)
+        sweep = tfidf_sweep(train_texts, train_labels, best, fold_accents=args.fold_accents)
         tfidf_params = choose_tfidf(sweep)
-    best = {**best, **tfidf_params}
+    best = {**best, **tfidf_params, 'fold_accents': bool(args.fold_accents)}
     val_texts, val_labels = load_data(val_path)
     eval_sets = {'validation': (val_texts, val_labels)}
     extra_inputs = {}
@@ -468,7 +475,8 @@ def main() -> None:
     if args.simulated and args.simulated.is_file():
         eval_sets['simulated'] = load_data(args.simulated)
         extra_inputs['simulated'] = digest(args.simulated)
-    finalist_metrics, finalist_models = finalists(results, best, train_texts, train_labels, eval_sets)
+    finalist_metrics, finalist_models = finalists(results, best, train_texts, train_labels, eval_sets,
+                                                  fold_accents=args.fold_accents)
     model = finalist_models[best['model']]
     predictions = model.predict(val_texts)
     diagnostics = [{'text': text, 'expected': expected, 'predicted': predicted}
@@ -478,7 +486,7 @@ def main() -> None:
     other = [r for r in valid if r['model'] != best['model']]
     report = {
         'selection': SELECTION_RULE,
-        'seed': SEED, 'folds': 3, 'test_used': False,
+        'seed': SEED, 'folds': 3, 'test_used': False, 'fold_accents': bool(args.fold_accents),
         'inputs_sha256': {'train': digest(train_path), 'validation': digest(val_path), **extra_inputs},
         'versions': {'python': platform.python_version(), 'scikit_learn': sklearn.__version__,
                      'nltk': nltk.__version__, 'spacy': spacy.__version__, 'joblib': joblib.__version__,
@@ -509,7 +517,7 @@ def main() -> None:
     if args.grouped_cv:
         try:
             report['grouped_sensitivity'] = grouped_sensitivity(
-                train_texts, train_labels, read_intents(train_path), results)
+                train_texts, train_labels, read_intents(train_path), results, fold_accents=args.fold_accents)
         except Exception as exc:  # análisis opcional: no debe impedir guardar el modelo
             report['grouped_sensitivity'] = {'error': f'{type(exc).__name__}: {exc}'}
     joblib.dump(model, args.output_dir / 'pipeline.joblib')

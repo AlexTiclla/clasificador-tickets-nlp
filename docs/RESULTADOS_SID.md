@@ -53,3 +53,9 @@ Marketing es el principal cuello de botella: `train` contiene 308 mensajes de Ma
 
 ## Procedencia
 Los conteos proceden del `summary.json` local suministrado por el equipo tras ejecutar `prepare_sid.py`. Dataset de origen: [SID en Hugging Face](https://huggingface.co/datasets/luigicfilho/sid), licencia declarada MIT. Los conteos excluyen intenciones sin mapeo.
+
+## Actualización v4 (`model_customers_v4` y `comparison_customers_v4`)
+- **Partición `data/processed/model_customers_v4`:** incorpora 265 borradores de quejas con negación (`data/templates/customer_complaints_draft.csv`, `source=borrador_ia`) a `train` (15.825 filas totales), preservando intactas `validation` (194), `validation_real` (448) y `test` (707, `SHA-256: 7205ec8c0cdfcb67d3368d573c0b2db35e234e6feb5a25f9e99ee5e19296634f`).
+- **Conjunto operacional congelado (`operacional_eval_v1.csv`):** 22 tickets reales etiquetados por el operador (`SHA-256: 5f38b4225288e3102808ab51925189342b4e3ad1653871f5cc1cd8e0fa5f0bb2`, solo evaluación).
+- **Artefacto v4 seleccionado (`artifacts/comparison_customers_v4/pipeline.joblib`):** `Naive Bayes (lemmatization, unigramas, alpha=0.1, fold_accents=True)` · `model_sha256: 0b3024795ba23f257f3c21776d09d078eb47b953f6f1a54b614640953665217d` · `report_sha256: 352fa15294041988ab321b77b799ce41918e7e206433d59ac78387851cc13481`.
+- **Evaluación única en `test` (707 filas):** F1 macro **0,9581**, exactitud **95,33 %**, F1 Marketing **1,0000**.

@@ -1,0 +1,266 @@
+text,department,source,intent,language
+No puedo iniciar sesion en mi cuenta desde el celular,Soporte TI,borrador_ia,acceso,es
+No puedo acceder a la pagina web de clientes desde ayer,Soporte TI,borrador_ia,acceso,es
+No recuerdo mi contrasena y el enlace de recuperacion no llega,Soporte TI,borrador_ia,acceso,es
+No puedo registrarme en la aplicacion porque marca error inesperado,Soporte TI,borrador_ia,registro,es
+La aplicacion no abre y muestra una pantalla negra al arrancar,Soporte TI,borrador_ia,fallo_app,es
+No me deja entrar al portal aunque ingreso mi usuario correcto,Soporte TI,borrador_ia,acceso,es
+El sistema no guarda mis datos cuando intento crear mi cuenta,Soporte TI,borrador_ia,registro,es
+No puedo ver mi perfil en la app movil porque se cierra sola,Soporte TI,borrador_ia,fallo_app,es
+Mi cuenta quedo bloqueada y no consigo restablecer la clave,Soporte TI,borrador_ia,acceso,es
+No carga la pagina principal y aparece un aviso de servidor caido,Soporte TI,borrador_ia,fallo_web,es
+No puedo encontrar la seccion de configuracion dentro de la aplicacion,Soporte TI,borrador_ia,navegacion_app,es
+Nunca me llega el codigo de verificacion para entrar a mi perfil,Soporte TI,borrador_ia,acceso,es
+Tampoco funciona la plataforma desde otro navegador en mi computadora,Soporte TI,borrador_ia,fallo_web,es
+Intento iniciar sesion pero la pantalla se queda congelada sin avanzar,Soporte TI,borrador_ia,acceso,es
+No puedo actualizar mi contrasena desde los ajustes del sistema,Soporte TI,borrador_ia,acceso,es
+La pagina no responde al hacer clic en el boton de registro,Soporte TI,borrador_ia,registro,es
+Sin acceso a la aplicacion desde la ultima actualizacion disponible,Soporte TI,borrador_ia,fallo_app,es
+No me permite ingresar con mi correo corporativo al portal web,Soporte TI,borrador_ia,acceso,es
+Olvide mi clave de acceso y el sistema no reconoce mi correo,Soporte TI,borrador_ia,acceso,es
+La plataforma muestra un error tecnico cada vez que abro mis tickets,Soporte TI,borrador_ia,fallo_app,es
+No puedo subir archivos adjuntos porque la ventana se bloquea,Soporte TI,borrador_ia,fallo_web,es
+El inicio de sesion falla repetidamente con mensaje de token expirado,Soporte TI,borrador_ia,acceso,es
+No funciona el menu de compras dentro de la aplicacion movil,Soporte TI,borrador_ia,navegacion_app,es
+Mi sesion se cierra automaticamente a los pocos segundos de ingresar,Soporte TI,borrador_ia,acceso,es
+No consigo instalar ni abrir el programa en mi equipo de trabajo,Soporte TI,borrador_ia,fallo_app,es
+El boton de ingresar no hace nada en la pagina de inicio,Soporte TI,borrador_ia,fallo_web,es
+No puedo validar mi cuenta nueva porque el enlace da error 404,Soporte TI,borrador_ia,registro,es
+La aplicacion se cuelga y se cierra cuando intento buscar productos,Soporte TI,borrador_ia,fallo_app,es
+No logro autenticarme con doble factor porque el codigo nunca funciona,Soporte TI,borrador_ia,acceso,es
+La interfaz web no carga las imagenes ni los botones principales,Soporte TI,borrador_ia,fallo_web,es
+No me funciona el modulo de acceso rapido en mi telefono android,Soporte TI,borrador_ia,fallo_app,es
+Nunca pude completar el registro porque el formulario se reinicia,Soporte TI,borrador_ia,registro,es
+No puedo sincronizar mi cuenta entre la pagina web y la aplicacion,Soporte TI,borrador_ia,fallo_app,es
+El sistema dice contrasena invalida aunque la acabo de restablecer,Soporte TI,borrador_ia,acceso,es
+No carga el panel de usuario y la pantalla queda completamente oscura,Soporte TI,borrador_ia,fallo_app,es
+Tampoco puedo recuperar mi usuario porque el correo no llega nunca,Soporte TI,borrador_ia,acceso,es
+Sin poder ingresar al sistema desde esta manana por fallo tecnico,Soporte TI,borrador_ia,fallo_web,es
+No me deja descargar el comprobante tecnico del error en la app,Soporte TI,borrador_ia,fallo_app,es
+El formulario de registro no acepta mi numero de telefono ni correo,Soporte TI,borrador_ia,registro,es
+No puedo entrar a la aplicacion despues de cambiar mi contraseña,Soporte TI,borrador_ia,acceso,es
+La aplicacion movil ha dejado de funcionar tras la actualizacion reciente,Soporte TI,borrador_ia,fallo_app,es
+Intento registrarme en la aplicacion nueva pero el boton no responde,Soporte TI,borrador_ia,registro,es
+No consigo crear un usuario nuevo en la aplicacion desde mi telefono,Soporte TI,borrador_ia,registro,es
+La aplicacion se congela con una pantalla oscura apenas intento abrirla,Soporte TI,borrador_ia,fallo_app,es
+No logro completar mi registro en la aplicacion porque marca fallo de red,Soporte TI,borrador_ia,registro,es
+Cada vez que entro a la aplicacion aparece un error y deja de responder,Soporte TI,borrador_ia,fallo_app,es
+No puedo registrarme con mi correo personal dentro de la aplicacion,Soporte TI,borrador_ia,registro,es
+La aplicacion deja de funcionar de repente cuando abro mi historial,Soporte TI,borrador_ia,fallo_app,es
+Al intentar registrarme en la app sale un aviso tecnico y se cierra,Soporte TI,borrador_ia,registro,es
+No me permite registrarme en la plataforma ni activar mi cuenta nueva,Soporte TI,borrador_ia,registro,es
+La pantalla de la aplicacion queda oscura y no carga ningun contenido,Soporte TI,borrador_ia,fallo_app,es
+No funciona la aplicacion en mi dispositivo aunque ya la reinstale dos veces,Soporte TI,borrador_ia,fallo_app,es
+Tengo problemas tecnicos para registrarme en la aplicacion del servicio,Soporte TI,borrador_ia,registro,es
+La aplicacion movil se cierra inesperadamente al intentar iniciar sesion,Soporte TI,borrador_ia,fallo_app,es
+No puedo darme de alta ni registrarme en la aplicacion por error interno,Soporte TI,borrador_ia,registro,es
+Despues de abrir la aplicacion la pantalla se pone oscura y no avanza,Soporte TI,borrador_ia,fallo_app,es
+La aplicacion dejo de funcionar correctamente en mi celular desde anoche,Soporte TI,borrador_ia,fallo_app,es
+No me deja finalizar el registro de cuenta dentro de la aplicacion,Soporte TI,borrador_ia,registro,es
+La aplicacion presenta fallos constantes y no me permite navegar en el menu,Soporte TI,borrador_ia,fallo_app,es
+Falla el registro de nuevos usuarios en la aplicacion web y movil,Soporte TI,borrador_ia,registro,es
+No puedo usar la aplicacion porque se queda colgada en pantalla negra,Soporte TI,borrador_ia,fallo_app,es
+El proceso de registro en la aplicacion falla al validar mi contrasena,Soporte TI,borrador_ia,registro,es
+La aplicacion no funciona bien y cierra mi sesion cada dos minutos,Soporte TI,borrador_ia,fallo_app,es
+No consigo registrarme como usuario en la aplicacion de escritorio,Soporte TI,borrador_ia,registro,es
+La aplicacion dejo de abrir en mi tablet y muestra pantalla en blanco,Soporte TI,borrador_ia,fallo_app,es
+No puedo crear una cuenta nueva en la aplicacion desde mi navegador,Soporte TI,borrador_ia,registro,es
+El registro de usuarios en la aplicacion falla cuando confirmo mi correo,Soporte TI,borrador_ia,registro,es
+No funciona el alta de cuenta en la aplicacion movil de la empresa,Soporte TI,borrador_ia,registro,es
+Al querer registrarme en la aplicacion aparece un error de servidor,Soporte TI,borrador_ia,registro,es
+No me permite registrarme en la aplicacion con mi numero de celular,Soporte TI,borrador_ia,registro,es
+Intento registrarme en la aplicacion pero el sistema rechaza mis datos,Soporte TI,borrador_ia,registro,es
+La aplicacion movil no completa el registro y vuelve al inicio siempre,Soporte TI,borrador_ia,registro,es
+No puedo finalizar mi registro como cliente dentro de la aplicacion,Soporte TI,borrador_ia,registro,es
+El boton para registrarme en la aplicacion no responde en mi celular,Soporte TI,borrador_ia,registro,es
+No consigo acceder al formulario de registro dentro de la aplicacion,Soporte TI,borrador_ia,registro,es
+Cada vez que intento registrarme en la aplicacion se cierra el programa,Soporte TI,borrador_ia,registro,es
+La aplicacion no guarda mi registro y pide repetir todos los pasos,Soporte TI,borrador_ia,registro,es
+No me deja abrir cuenta nueva ni registrarme en la aplicacion web,Soporte TI,borrador_ia,registro,es
+Falla la pantalla de registro al intentar darme de alta en la aplicacion,Soporte TI,borrador_ia,registro,es
+No puedo ingresar a la aplicacion porque falla la validacion de registro,Soporte TI,borrador_ia,registro,es
+Me da error al registrarme en la aplicacion despues de descargarla hoy,Soporte TI,borrador_ia,registro,es
+La aplicacion tarda demasiado y se cuelga durante el registro de cuenta,Soporte TI,borrador_ia,registro,es
+No carga la pantalla inicial de la aplicacion cuando intento registrarme,Soporte TI,borrador_ia,registro,es
+No puedo activar mi perfil nuevo tras registrarme en la aplicacion movil,Soporte TI,borrador_ia,registro,es
+La aplicacion no reconoce mi dispositivo durante el proceso de registro,Soporte TI,borrador_ia,registro,es
+No me llego mi pedido aunque en el sistema figura en camino,Logística,borrador_ia,demora_envio,es
+Mi paquete no llega a la direccion indicada y ya paso la fecha,Logística,borrador_ia,demora_envio,es
+El producto que compre nunca avanzo del centro de distribucion,Logística,borrador_ia,rastreo,es
+No recibi mi envio y el transportista no dejo ningun aviso,Logística,borrador_ia,demora_envio,es
+El paquete llego roto y maltratado y el articulo no sirve,Logística,borrador_ia,producto_danado,es
+No puedo rastrear mi pedido porque el numero de guia no aparece,Logística,borrador_ia,rastreo,es
+Mi entrega no se completo y figura como direccion incorrecta,Logística,borrador_ia,incidencia_entrega,es
+Nunca llego el repartidor a mi domicilio aunque espere todo el dia,Logística,borrador_ia,demora_envio,es
+El envio sigue detenido en transito y no avanza desde la semana pasada,Logística,borrador_ia,rastreo,es
+Recibi una caja incompleta porque no vino el producto principal,Logística,borrador_ia,pedido_incompleto,es
+Tampoco me enviaron el codigo de seguimiento de mi paquete reciente,Logística,borrador_ia,rastreo,es
+Mi pedido figura entregado pero yo no recibi absolutamente nada,Logística,borrador_ia,incidencia_entrega,es
+No me entregaron el producto correcto sino un articulo equivocado,Logística,borrador_ia,pedido_equivocado,es
+La caja llego abierta y dañada por el transporte de mensajeria,Logística,borrador_ia,producto_danado,es
+Sin noticias del despacho de mi compra hecha hace diez dias,Logística,borrador_ia,demora_envio,es
+No consigo cambiar la direccion de entrega antes de que salga el envio,Logística,borrador_ia,cambio_direccion,es
+El transportista no paso por mi edificio y reprogramo sin avisar,Logística,borrador_ia,demora_envio,es
+Mi compra no llego a su destino y el rastreo no se actualiza,Logística,borrador_ia,rastreo,es
+El paquete que abri venia golpeado y el producto esta roto,Logística,borrador_ia,producto_danado,es
+No llego la segunda parte de mi envio con los articulos restantes,Logística,borrador_ia,pedido_incompleto,es
+El courier no encontro mi casa y devolvio el paquete al almacen,Logística,borrador_ia,incidencia_entrega,es
+Nunca me notificaron la ventana horaria para recibir mi despacho,Logística,borrador_ia,demora_envio,es
+No figura ningun movimiento en la guia de envio desde hace cinco dias,Logística,borrador_ia,rastreo,es
+El producto llego mojado y en mal estado por mal embalaje,Logística,borrador_ia,producto_danado,es
+No me han despachado el pedido que pague con envio expres,Logística,borrador_ia,demora_envio,es
+Tampoco puedo retirar el paquete en la agencia de envios local,Logística,borrador_ia,incidencia_entrega,es
+Mi envio internacional no avanza en aduana ni muestra nueva fecha,Logística,borrador_ia,rastreo,es
+Sin entrega confirmada todavia para el paquete de mi ultima orden,Logística,borrador_ia,demora_envio,es
+El repartidor entrego mi pedido a otra persona que no conozco,Logística,borrador_ia,incidencia_entrega,es
+No llegaron todos los productos incluidos en mi guia de despacho,Logística,borrador_ia,pedido_incompleto,es
+Mi caja llego aplastada y con piezas faltantes dentro del paquete,Logística,borrador_ia,producto_danado,es
+No puedo ver donde esta mi paquete porque el enlace de rastreo falla,Logística,borrador_ia,rastreo,es
+El envio lleva una demora excesiva y nadie confirma cuando llega,Logística,borrador_ia,demora_envio,es
+Nunca recibi el paquete en mi oficina aunque marcaron visita fallida,Logística,borrador_ia,incidencia_entrega,es
+No me llego el articulo comprado y el estado sigue en preparacion,Logística,borrador_ia,demora_envio,es
+El paquete fue enviado a una ciudad distinta a mi direccion real,Logística,borrador_ia,incidencia_entrega,es
+No hubo intento de entrega en mi domicilio durante toda la semana,Logística,borrador_ia,demora_envio,es
+Recibi un paquete danado con el sello de seguridad completamente roto,Logística,borrador_ia,producto_danado,es
+Tampoco aparece la fecha estimada de llegada para mi despacho pendiente,Logística,borrador_ia,rastreo,es
+Mi pedido no se ha movido del deposito desde que confirme la compra,Logística,borrador_ia,demora_envio,es
+No me llego la factura de mi ultima compra al correo registrado,Finanzas,borrador_ia,facturacion,es
+No puedo descargar mi factura electronica ni el comprobante en pdf,Finanzas,borrador_ia,facturacion,es
+Me hicieron un cobro duplicado en la tarjeta y no recibi reembolso,Finanzas,borrador_ia,cobro_duplicado,es
+Nunca me devolvieron el dinero de la compra que cancele el mes pasado,Finanzas,borrador_ia,reembolso,es
+Donde puedo ver mi reporte de ventas y las facturas emitidas este mes,Finanzas,borrador_ia,reportes_fiscales,es
+No aparece mi boleta de pago en el historial de facturacion,Finanzas,borrador_ia,facturacion,es
+Me descontaron dos veces el mismo cargo bancario sin autorizacion,Finanzas,borrador_ia,cobro_duplicado,es
+Tampoco me enviaron la nota de credito por el reembolso aprobado,Finanzas,borrador_ia,reembolso,es
+La factura salio con datos fiscales incorrectos y no coincide mi nit,Finanzas,borrador_ia,facturacion,es
+No reconozco un debito en mi estado de cuenta de la tarjeta de credito,Finanzas,borrador_ia,cobro_indebido,es
+Sin comprobante fiscal todavia por el pago realizado por transferencia,Finanzas,borrador_ia,facturacion,es
+No puedo ver mis facturas de ventas del trimestre anterior en el portal,Finanzas,borrador_ia,reportes_fiscales,es
+El reembolso prometido no se acredito en mi cuenta bancaria todavia,Finanzas,borrador_ia,reembolso,es
+No me emitieron el recibo oficial despues de confirmar mi deposito,Finanzas,borrador_ia,facturacion,es
+Cobro indebido en mi tarjeta por un servicio que no contrate nunca,Finanzas,borrador_ia,cobro_indebido,es
+No consigo descargar el reporte contable ni los comprobantes de pago,Finanzas,borrador_ia,reportes_fiscales,es
+Me cobraron el monto completo cuando ya habia solicitado la anulacion,Finanzas,borrador_ia,reembolso,es
+Nunca llego la rectificacion de mi factura con la razon social correcta,Finanzas,borrador_ia,facturacion,es
+No se refleja mi transferencia bancaria en el saldo de facturacion,Finanzas,borrador_ia,pagos,es
+Tampoco puedo consultar el detalle de cobros mensuales en mi recibo,Finanzas,borrador_ia,facturacion,es
+Solicito reenvio urgente porque no tengo la factura de servicios basicos,Finanzas,borrador_ia,facturacion,es
+No me reintegraron el importe cobrado por error en la pasarela de pagos,Finanzas,borrador_ia,reembolso,es
+El monto de la factura no coincide con el pago descontado en mi banco,Finanzas,borrador_ia,cobro_indebido,es
+Sin respuesta sobre mi solicitud de devolucion de dinero por cargo doble,Finanzas,borrador_ia,cobro_duplicado,es
+No encuentro donde bajar la boleta fiscal de mi compra corporativa,Finanzas,borrador_ia,facturacion,es
+Me debitaron la cuota mensual dos veces seguidas el mismo dia,Finanzas,borrador_ia,cobro_duplicado,es
+No puedo generar el reporte de facturas pagadas para mi contabilidad,Finanzas,borrador_ia,reportes_fiscales,es
+Nunca recibi confirmacion del reembolso en mi tarjeta de debito,Finanzas,borrador_ia,reembolso,es
+El comprobante pdf no tiene el numero fiscal ni el desglose de impuestos,Finanzas,borrador_ia,facturacion,es
+No me autorizaron la devolucion del cobro duplicado en mi factura,Finanzas,borrador_ia,cobro_duplicado,es
+Quiero anular un cargo erroneo porque no corresponde a ninguna compra,Finanzas,borrador_ia,cobro_indebido,es
+No llega el correo con las facturas mensuales de mi suscripcion empresarial,Finanzas,borrador_ia,facturacion,es
+Tampoco figura el pago parcial que realice ayer en mi estado de cuenta,Finanzas,borrador_ia,pagos,es
+Necesito revisar donde estan mis facturas de ventas y recibos pendientes,Finanzas,borrador_ia,reportes_fiscales,es
+No me acreditaron la nota de abono tras la cancelacion del servicio,Finanzas,borrador_ia,reembolso,es
+Sin factura electronica disponible despues de haber pagado hace una semana,Finanzas,borrador_ia,facturacion,es
+Me hicieron un cargo extra en moneda extranjera que no figuraba en el recibo,Finanzas,borrador_ia,cobro_indebido,es
+No puedo imprimir el comprobante de pago ni enviarlo al area contable,Finanzas,borrador_ia,facturacion,es
+Nunca se proceso el reembolso parcial prometido por el cobro duplicado,Finanzas,borrador_ia,reembolso,es
+No encuentro el resumen de facturacion ni los comprobantes de este ano,Finanzas,borrador_ia,reportes_fiscales,es
+Puede atenderme un operador humano para revisar mi reclamo pendiente,Atención al Cliente,borrador_ia,operador_humano,es
+Necesito hablar con un agente de atencion porque nadie me responde,Atención al Cliente,borrador_ia,operador_humano,es
+No me han dado ninguna respuesta sobre la queja que envie hace dias,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Mi solicitud no avanza de estado pendiente y nadie me contacta,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+No encuentro los horarios de atencion ni el telefono de la sucursal,Atención al Cliente,borrador_ia,horarios_canales,es
+Quisiera ser atendido por una persona real y no por respuestas automaticas,Atención al Cliente,borrador_ia,operador_humano,es
+Nunca recibi seguimiento del caso que abri la semana pasada,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+No me resuelven mi reclamo general y llevo varios dias esperando ayuda,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Tampoco contestan en la linea telefonica ni por el canal de soporte,Atención al Cliente,borrador_ia,horarios_canales,es
+Quiero hablar con un supervisor por la mala experiencia de servicio,Atención al Cliente,borrador_ia,queja_servicio,es
+No se a que sucursal acudir ni cuales son los canales oficiales de contacto,Atención al Cliente,borrador_ia,horarios_canales,es
+Sin respuesta todavia a mi consulta general sobre el estado de mi caso,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Por favor comuniquenme con un operador disponible para recibir orientacion,Atención al Cliente,borrador_ia,operador_humano,es
+No estoy satisfecho con el trato recibido y deseo registrar una queja formal,Atención al Cliente,borrador_ia,queja_servicio,es
+Nadie me atiende en el chat y necesito resolver un reclamo urgente,Atención al Cliente,borrador_ia,operador_humano,es
+No me informaron cual es el tiempo estimado de respuesta para reclamos,Atención al Cliente,borrador_ia,horarios_canales,es
+Mi caso sigue abierto sin ninguna actualizacion desde hace cinco dias,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+No pude comunicarme con atencion al cliente en el horario publicado,Atención al Cliente,borrador_ia,horarios_canales,es
+Necesito que un agente humano me llame para dar seguimiento a mi solicitud,Atención al Cliente,borrador_ia,operador_humano,es
+Tampoco aparece la ubicacion de las oficinas de atencion presencial,Atención al Cliente,borrador_ia,horarios_canales,es
+No recibo orientacion clara sobre como continuar con mi tramite de queja,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Nunca me devolvieron la llamada que prometieron en mesa de atencion,Atención al Cliente,borrador_ia,queja_servicio,es
+Puede atenderme alguien del equipo de servicio al cliente hoy mismo,Atención al Cliente,borrador_ia,operador_humano,es
+No veo avances en mi reclamo anterior y necesito hablar con supervision,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Sin novedades de mi caso pese a haber escrito varias veces pidiendo ayuda,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+No funcionan los numeros de contacto publicados para atencion telefonica,Atención al Cliente,borrador_ia,horarios_canales,es
+Deseo presentar una queja por la demora en la atencion de mi solicitud,Atención al Cliente,borrador_ia,queja_servicio,es
+No necesito un menu automatico sino conversar directamente con un operador,Atención al Cliente,borrador_ia,operador_humano,es
+Me podrian orientar sobre los canales de atencion para clientes nuevos,Atención al Cliente,borrador_ia,horarios_canales,es
+No me dieron numero de seguimiento cuando presente mi reclamo presencial,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Quiero confirmar si la sucursal central abre los sabados por la manana,Atención al Cliente,borrador_ia,horarios_canales,es
+Tampoco obtuve respuesta por correo sobre el reclamo de mal servicio,Atención al Cliente,borrador_ia,queja_servicio,es
+No puedo hablar con un representante porque la llamada se corta siempre,Atención al Cliente,borrador_ia,operador_humano,es
+Sigo esperando que un asesor de atencion al cliente revise mi expediente,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+No me queda claro a que oficina dirigirme para presentar una queja formal,Atención al Cliente,borrador_ia,horarios_canales,es
+Nunca me contactaron despues de dejar mis datos para recibir orientacion,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+Solicito hablar con un operador humano para resolver mi consulta general,Atención al Cliente,borrador_ia,operador_humano,es
+No han cerrado ni respondido la queja que registre por atencion deficiente,Atención al Cliente,borrador_ia,queja_servicio,es
+Sin atencion disponible en la linea de ayuda durante el horario laboral,Atención al Cliente,borrador_ia,horarios_canales,es
+Necesito orientacion de un agente porque mi tramite no avanza desde lunes,Atención al Cliente,borrador_ia,seguimiento_reclamo,es
+No me enviaron la cotizacion comercial que solicite para mi empresa,Ventas,borrador_ia,cotizacion,es
+No puedo cambiar mi suscripcion actual al plan anual desde mi cuenta,Ventas,borrador_ia,cambio_plan,es
+Nunca me contactaron del equipo comercial para contratar licencias nuevas,Ventas,borrador_ia,cotizacion,es
+No aparecen los precios por volumen para adquirir veinte licencias corporativas,Ventas,borrador_ia,precios,es
+Quiero renovar mi contrato empresarial pero no veo la tarifa vigente,Ventas,borrador_ia,renovacion,es
+No me dejan hacer upgrade al paquete profesional en mi suscripcion,Ventas,borrador_ia,cambio_plan,es
+Tampoco recibi la propuesta comercial con el presupuesto detallado por usuario,Ventas,borrador_ia,cotizacion,es
+Sin informacion clara sobre el costo mensual de los planes para empresas,Ventas,borrador_ia,precios,es
+No puedo dar de alta un nuevo servicio comercial para nuestra sucursal,Ventas,borrador_ia,contratacion,es
+Necesito una cotizacion formal porque no encuentro la lista de precios,Ventas,borrador_ia,cotizacion,es
+No me activaron la renovacion anual del servicio que solicite esta semana,Ventas,borrador_ia,renovacion,es
+Quiero contratar el plan corporativo pero no se que modulos incluye,Ventas,borrador_ia,contratacion,es
+No consigo comparar la cobertura entre el paquete basico y el empresarial,Ventas,borrador_ia,precios,es
+Nunca llego el presupuesto comercial para ampliar nuestra cantidad de usuarios,Ventas,borrador_ia,cotizacion,es
+No me permite pasar de modalidad mensual a anual en mi suscripcion activa,Ventas,borrador_ia,cambio_plan,es
+Solicito hablar con un ejecutivo comercial porque no logro cerrar la compra,Ventas,borrador_ia,contratacion,es
+No veo descuentos por volumen en la cotizacion para cincuenta licencias,Ventas,borrador_ia,cotizacion,es
+Tampoco me confirmaron las condiciones de contratacion para clientes corporativos,Ventas,borrador_ia,contratacion,es
+Sin propuesta economica todavia despues de pedir precios hace tres dias,Ventas,borrador_ia,cotizacion,es
+No quiero renovar automaticamente sino cambiar a un plan mas pequeno,Ventas,borrador_ia,cambio_plan,es
+Necesito saber el precio final con impuestos para adquirir el paquete anual,Ventas,borrador_ia,precios,es
+No puedo agregar cinco puestos adicionales a mi licencia empresarial actual,Ventas,borrador_ia,cambio_plan,es
+Me gustaria contratar el servicio pero no entiendo la tarifa de implementacion,Ventas,borrador_ia,precios,es
+No me respondieron sobre la renovacion anticipada de nuestro contrato vigente,Ventas,borrador_ia,renovacion,es
+Quiero comprar varias licencias pero no tengo presupuesto oficial firmado,Ventas,borrador_ia,cotizacion,es
+No encuentro la opcion para mejorar mi plan actual a la version avanzada,Ventas,borrador_ia,cambio_plan,es
+Nunca recibi la llamada del ejecutivo de ventas para cotizar el paquete,Ventas,borrador_ia,cotizacion,es
+No esta disponible la tarifa anual para cuentas nuevas en la pagina de planes,Ventas,borrador_ia,precios,es
+Deseo adquirir un servicio adicional pero no figura el costo por usuario,Ventas,borrador_ia,contratacion,es
+Tampoco me explicaron como funciona el prorrateo al cambiar de suscripcion,Ventas,borrador_ia,cambio_plan,es
+No puedo completar la contratacion corporativa sin una propuesta comercial formal,Ventas,borrador_ia,cotizacion,es
+Sin detalle de precios actualizados para la renovacion de nuestro plan anual,Ventas,borrador_ia,renovacion,es
+No se si conviene el paquete mensual o anual para diez empleados activos,Ventas,borrador_ia,precios,es
+Necesito actualizar mi contrato y agregar nuevos servicios comerciales hoy,Ventas,borrador_ia,contratacion,es
+No me aplicaron la tarifa corporativa acordada en la cotizacion inicial,Ventas,borrador_ia,cotizacion,es
+Quiero cancelar el upgrade pendiente porque no corresponde al plan elegido,Ventas,borrador_ia,cambio_plan,es
+No logro obtener un presupuesto comercial para licitacion de software empresarial,Ventas,borrador_ia,cotizacion,es
+Nunca se activo el plan premium que contrate ayer con un asesor comercial,Ventas,borrador_ia,contratacion,es
+No aparecen las condiciones de renovacion ni permanencia del paquete comercial,Ventas,borrador_ia,renovacion,es
+Busco informacion de precios y contratacion porque no encuentro planes vigentes,Ventas,borrador_ia,precios,es
+El codigo promocional que recibi por correo muestra error en el carrito,Marketing,borrador_ia,cupones,es
+Nunca me sumaron los puntos de fidelidad por participar en la campana,Marketing,borrador_ia,fidelizacion,es
+Mi voucher de bienvenida figura expirado al intentar canjearlo,Marketing,borrador_ia,cupones,es
+Tampoco recibi el premio del programa de referidos que prometio el anuncio,Marketing,borrador_ia,referidos,es
+Quisiera conocer las condiciones y vigencia de la promocion de aniversario,Marketing,borrador_ia,promociones,es
+Sin beneficios acumulados en mi club de clientes pese a la campana activa,Marketing,borrador_ia,fidelizacion,es
+Quiero darme de baja del boletin y correos publicitarios semanales,Marketing,borrador_ia,newsletter,es
+El codigo de oferta que salio en redes sociales figura invalido hoy,Marketing,borrador_ia,cupones,es
+Nunca me confirmaron si quede inscrito en el sorteo promocional del mes,Marketing,borrador_ia,campanas,es
+La publicidad mostraba un descuento especial ausente en la campana vigente,Marketing,borrador_ia,promociones,es
+Tampoco puedo participar en el evento promocional porque el enlace vencio,Marketing,borrador_ia,campanas,es
+Mi amigo uso mi codigo de referidos pero falta acreditar el beneficio,Marketing,borrador_ia,referidos,es
+El cupon de primera compra dice usado aunque nunca lo canjee antes,Marketing,borrador_ia,cupones,es
+Sin noticias de los ganadores del sorteo anunciado en la campana de verano,Marketing,borrador_ia,campanas,es
+Quiero consultar si la campana de puntos dobles sigue vigente esta semana,Marketing,borrador_ia,campanas,es
+Nunca pude redimir el codigo promocional que venia en el newsletter mensual,Marketing,borrador_ia,cupones,es
+Tampoco me desconto el vale promocional en la campana de lanzamiento,Marketing,borrador_ia,cupones,es
+Sin puntos acreditados por compartir el enlace de la campana de referidos,Marketing,borrador_ia,referidos,es
+No me descontaron el cupon promocional al finalizar mi compra,Marketing,borrador_ia,cupones,es
+No encuentro donde ingresar el voucher promocional de la campana navideña,Marketing,borrador_ia,cupones,es

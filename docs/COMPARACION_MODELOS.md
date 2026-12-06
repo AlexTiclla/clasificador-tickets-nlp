@@ -297,3 +297,31 @@ La evaluación humana de clientes requiere archivos privados que no están en es
 
 **Para la defensa.** La exactitud en `test` del modelo elegido es 95,3 %, pero el criterio es F1 macro (0,9586) porque con Marketing en 2,5 % la exactitud oculta los errores en las clases pequeñas. Las cifras sobre datos SID son optimistas (datos sintéticos con variantes cercanas); la caída en el CV agrupado y en el conjunto simulado es la mejor estimación disponible de cómo se comportarían los modelos con mensajes reales.
 <!-- INTERPRETACION:FIN -->
+
+## 13. Actualización a Modelo v4 (`artifacts/comparison_customers_v4`)
+
+Para corregir la correlación espuria de negaciones (`no` → Marketing) y las palabras sin tilde en mensajes reales de clientes, se generó `model_customers_v4` (265 quejas `borrador_ia` con negación, `train = 15.825`, manteniendo intactos `validation`, `validation_real` y `test`) y se ejecutó `src.models.compare --fold-accents --grouped-cv`.
+
+- **Modelo seleccionado (regla 1-std):** `Naive Bayes` (`lemmatization`, unigramas, `alpha=0.1`, `fold_accents=True`), CV F1 macro `0,9634 ± 0,0035`.
+- **Huellas SHA-256:**
+  - `pipeline.joblib`: `0b3024795ba23f257f3c21776d09d078eb47b953f6f1a54b614640953665217d`
+  - `report.json`: `352fa15294041988ab321b77b799ce41918e7e206433d59ac78387851cc13481`
+  - `operacional_eval_v1.csv` (congelado): `5f38b4225288e3102808ab51925189342b4e3ad1653871f5cc1cd8e0fa5f0bb2`
+  - `test.csv` (sin cambios): `7205ec8c0cdfcb67d3368d573c0b2db35e234e6feb5a25f9e99ee5e19296634f`
+
+| Criterio de aceptación (§5.11-D) | v3 | v4 | Umbral | Cumple |
+| --- | ---: | ---: | --- | :---: |
+| F1 macro `validation_real` (n = 448) | 0,9538 | **0,9561** | ≥ 0,9438 | Sí |
+| Exactitud `operacional_eval_v1` (n = 22) | 7/22 (31,8 %) | **18/22 (81,8 %)** (+50,0 pp, McNemar **p = 0,0034**) | ≥ v3 + 25 pp y (`p < 0,05` o ≥ +6) | Sí |
+| Predicciones Marketing en operacional | 12/22 | **0/22** | ≤ 2/22 (`2 × real`) | Sí |
+| Tasa `requires_clarification` operacional | 2/22 (9,1 %) | **0/22 (0,0 %)** | ≤ 4,5 % | Sí |
+
+**Evaluación única en `test` (`artifacts/comparison_customers_v4/test_report.json`, 707 filas):**
+
+| Modelo | F1 macro | Exactitud | Exactitud balanceada | F1 Marketing |
+| --- | ---: | ---: | ---: | ---: |
+| Naive Bayes (elegido) | **0,9581** | **95,33 %** | 0,9562 | 1,0000 |
+| Regresión Logística | 0,9589 | 95,19 % | 0,9571 | 1,0000 |
+| KNN | 0,9228 | 93,35 % | 0,9411 | 0,8636 |
+
+Al cumplirse los 4 criterios, `MODEL_DIR` por defecto en `clasificador-backend/api/config.py` se promovió a `artifacts/comparison_customers_v4`.
