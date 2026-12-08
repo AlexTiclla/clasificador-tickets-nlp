@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
-NLP_ROOT = BACKEND_ROOT.parent / 'clasificador-tickets-nlp'
+NLP_ROOT = BACKEND_ROOT.parent
 for _p in (str(BACKEND_ROOT), str(NLP_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)

@@ -83,11 +83,11 @@ flowchart TD
 
 ## 4. Evaluación reproducible en vivo (`qwen2.5:3b`): Línea base v1 vs Agente v2
 
-El arnés `clasificador-backend/scripts/eval_agent.py` ejecuta las **22 conversaciones *golden*** (30 turnos) extraídas de los hallazgos `H1`–`H15` y de la matriz §7 contra Ollama local real (`qwen2.5:3b`) sobre una base SQLite temporal sembrada con los tickets operacionales.
+El arnés `backend/scripts/eval_agent.py` ejecuta las **22 conversaciones *golden*** (30 turnos) extraídas de los hallazgos `H1`–`H15` y de la matriz §7 contra Ollama local real (`qwen2.5:3b`) sobre una base SQLite temporal sembrada con los tickets operacionales.
 
 Evidencias JSON generadas:
-- Línea base v1: [`clasificador-backend/artifacts/agent_eval_qwen2.5-3b_baseline.json`](../../../clasificador-backend/artifacts/agent_eval_qwen2.5-3b_baseline.json)
-- Agente v2: [`clasificador-backend/artifacts/agent_eval_qwen2.5-3b_v2.json`](../../../clasificador-backend/artifacts/agent_eval_qwen2.5-3b_v2.json)
+- Línea base v1: [`backend/artifacts/agent_eval_qwen2.5-3b_baseline.json`](../../backend/artifacts/agent_eval_qwen2.5-3b_baseline.json)
+- Agente v2: [`backend/artifacts/agent_eval_qwen2.5-3b_v2.json`](../../backend/artifacts/agent_eval_qwen2.5-3b_v2.json)
 
 | Métrica (`qwen2.5:3b` en vivo) | Línea base v1 | Agente v2 | Cambio |
 | --- | ---: | ---: | ---: |
@@ -106,9 +106,9 @@ Evidencias JSON generadas:
 ## 5. Matriz de pruebas reproducibles (21 casos §7 + decisiones v2)
 
 Verificación automatizada:
-- Backend: `cd clasificador-backend && PYTHONPATH=.:../clasificador-tickets-nlp ../clasificador-tickets-nlp/.venv312/bin/python -m pytest -q` → **67 passed** (`test_agent.py`, `test_agent_golden.py`, `test_agent_v2.py`, `test_api.py`, `test_tickets.py`).
-- NLP: `cd clasificador-tickets-nlp && .venv312/bin/python -m pytest -q` → **69 passed**.
-- Frontend: `cd clasificador-frontend && npm run build` → compilación de producción sin errores (`react-markdown` + `remark-gfm`).
+- Backend: `cd backend && PYTHONPATH=.:.. ../.venv312/bin/python -m pytest -q` → **67 passed** (`test_agent.py`, `test_agent_golden.py`, `test_agent_v2.py`, `test_api.py`, `test_tickets.py`).
+- NLP: `.venv312/bin/python -m pytest -q` → **69 passed**.
+- Frontend: `cd frontend && npm run build` → compilación de producción sin errores (`react-markdown` + `remark-gfm`).
 
 | # | Escenario | Entrada | Resultado esperado | Resultado observado | Evidencia / Prueba |
 | --- | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ Se completó la Fase 6 preservando el rigor metodológico y cumpliendo los **4 c
   3. Predicciones Marketing en operacional: **0/22** frente a 12/22 de v3 (real 1/22, umbral ≤ 2/22) → **Cumple**.
   4. Tasa de `requires_clarification`: **0/22 (0,0 %)** frente a 2/22 (9,1 %) de v3 → **Cumple**.
 - **Evaluación única en `test` (`artifacts/comparison_customers_v4/test_report.json`, 707 filas):** F1 macro **0,9581**, exactitud **95,33 %**, F1 Marketing **1,0000**.
-- **Despliegue:** `MODEL_DIR` por defecto actualizado a `artifacts/comparison_customers_v4` en `clasificador-backend/api/config.py`.
+- **Despliegue:** `MODEL_DIR` por defecto actualizado a `artifacts/comparison_customers_v4` en `backend/api/config.py`.
 
 ---
 

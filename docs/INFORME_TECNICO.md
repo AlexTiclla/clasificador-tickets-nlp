@@ -58,9 +58,9 @@ SID es mayormente sintético. Un F1 alto sobre ese corpus no demuestra el mismo 
 
 ## Arquitectura e interfaz
 
-1. `clasificador-tickets-nlp` prepara datos, tokeniza, compara modelos y guarda el pipeline y los informes.
-2. `clasificador-backend` carga el pipeline, valida entradas, ofrece predicción/métricas/health y persiste tickets en SQLite.
-3. `clasificador-frontend` consume la API desde React: `/soporte` para clientes y `/admin` para el panel.
+1. La raíz del repositorio (NLP) prepara datos, tokeniza, compara modelos y guarda el pipeline y los informes.
+2. `backend/` carga el pipeline, valida entradas, ofrece predicción/métricas/health y persiste tickets en SQLite.
+3. `frontend/` consume la API desde React: `/soporte` para clientes y `/admin` para el panel.
 
 Los endpoints de predicción y métricas del panel requieren autenticación. La página pública confirma la recepción sin mostrar al cliente el área predicha. El laboratorio administrativo sí muestra clase, probabilidades y trazas. Los saludos, mensajes insuficientes y casos sin vocabulario reconocido requieren detalles o revisión manual.
 

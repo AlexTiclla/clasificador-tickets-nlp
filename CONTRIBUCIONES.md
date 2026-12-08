@@ -16,11 +16,13 @@ Las responsabilidades se superponen: los roles no limitan qué parte puede expli
 
 ## Repositorios y asistencia de IA
 
+El código está reunido en este monorepositorio, que conserva los commits y autores originales. Los PR enlazados arriba pertenecen a los repositorios de origen:
+
 - [NLP, datos y modelos](https://github.com/topicos-proyecto/clasificador-tickets-nlp).
 - [Backend FastAPI](https://github.com/topicos-proyecto/clasificador-backend).
 - [Frontend React](https://github.com/topicos-proyecto/clasificador-frontend).
 
-La declaración de asistencia de IA y sus límites está en [INFORME_TECNICO.md](docs/INFORME_TECNICO.md#asistencia-de-ia). La versión coordinada de los tres repositorios se registra siguiendo [ENTREGA.md](docs/ENTREGA.md).
+La declaración de asistencia de IA y sus límites está en [INFORME_TECNICO.md](docs/INFORME_TECNICO.md#asistencia-de-ia). La versión entregada se registra siguiendo [ENTREGA.md](docs/ENTREGA.md).
 
 ## Reglas
 - Cada estudiante utiliza su propia cuenta e identidad Git.

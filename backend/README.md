@@ -2,22 +2,22 @@
 
 API FastAPI con cuatro funciones:
 
-1. Clasificar solicitudes de clientes con el pipeline NLP entrenado en `../clasificador-tickets-nlp`. La lógica de NLP no se duplica: se carga `pipeline.joblib`.
+1. Clasificar solicitudes de clientes con el pipeline NLP entrenado en la raíz del repositorio (`../src`). La lógica de NLP no se duplica: se carga `pipeline.joblib`.
 2. Simular el flujo de soporte: ticket público → clasificación → notificación al área completa → asignación a un empleado.
 3. Servir las métricas que justifican la elección del modelo.
 4. Ejecutar el **Agente IA de Triaje y Asignación** (`/admin/agente/*`) con Ollama local (`qwen2.5:3b`), integrando el clasificador del primer parcial como herramienta y confirmación humana (*Human in the loop*) antes de modificar `tickets`.
 
-Las tres carpetas deben estar juntas en el workspace.
+Forma parte del monorepositorio: el código NLP está en la raíz y la interfaz en `../frontend`.
 
 ## Preparación
 
-Usar el entorno `.venv312` del proyecto NLP (Python 3.12, dependencias y modelo `es_core_news_sm`; ver su README). El modelo por defecto es `../clasificador-tickets-nlp/artifacts/comparison_customers_v4/`, generado con la comparación de tres modelos (`src.models.compare --fold-accents`, `src.data.dataset_stats` y `src.models.evaluate_test`).
+Usar el entorno `.venv312` de la raíz del repositorio (Python 3.12, dependencias y modelo `es_core_news_sm`; ver su README). El modelo por defecto es `../artifacts/comparison_customers_v4/`, generado con la comparación de tres modelos (`src.models.compare --fold-accents`, `src.data.dataset_stats` y `src.models.evaluate_test`).
 
 Desde esta carpeta:
 
 ```bash
 ADMIN_PASSWORD='elige-una-contraseña' SECRET_KEY='una-clave-larga' \
-PYTHONPATH=../clasificador-tickets-nlp ../clasificador-tickets-nlp/.venv312/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+PYTHONPATH=.. ../.venv312/bin/python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
 | Variable | Uso |
@@ -92,7 +92,7 @@ Autenticación: un único administrador con token HMAC de la biblioteca estánda
 ## Pruebas
 
 ```bash
-PYTHONPATH=../clasificador-tickets-nlp ../clasificador-tickets-nlp/.venv312/bin/python -m pytest -q
+PYTHONPATH=.. ../.venv312/bin/python -m pytest -q
 ```
 
 Cada prueba usa una base SQLite temporal. Las pruebas de métricas requieren los artefactos v3 locales del proyecto NLP. Las respuestas de métricas nunca incluyen textos de mensajes de evaluación.

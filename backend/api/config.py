@@ -1,6 +1,6 @@
 """Configuración por variables de entorno.
 
-- MODEL_DIR: directorio del modelo dentro de clasificador-tickets-nlp (o ruta absoluta).
+- MODEL_DIR: directorio del modelo relativo a la raíz del repositorio (o ruta absoluta).
   Por defecto `artifacts/comparison_customers_v4` (plegado de tildes + quejas con negación). Para volver al
   modelo anterior: `MODEL_DIR=artifacts/comparison_customers_v3`.
 - DB_PATH: base SQLite de tickets (por defecto `data/tickets.db` en este repositorio).

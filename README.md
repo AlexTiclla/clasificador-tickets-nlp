@@ -1,8 +1,43 @@
-# Clasificador de tickets — NLP y Machine Learning
+# Clasificador de tickets
 
 Proyecto académico para clasificar solicitudes de **clientes**, escritas en español, según el departamento de atención inicial: **Soporte TI, Finanzas, Ventas, Marketing, Atención al Cliente o Logística**. El objetivo es implementar y explicar el procesamiento de lenguaje natural y comparar modelos de clasificación; el modelo no diagnostica ni resuelve la incidencia.
 
 El proyecto prepara datos, analiza su distribución, entrena y compara modelos y guarda el pipeline completo para reutilizar el mismo procesamiento en inferencia. Los resultados actuales son **exploratorios**: SID es mayormente sintético y las muestras humanas son pequeñas.
+
+## Monorepositorio
+
+| Carpeta | Contenido |
+|---|---|
+| `src/`, `data/`, `notebooks/`, `tests/` | Datos, procesamiento NLP y modelos |
+| [`backend/`](backend/README.md) | API FastAPI, tickets y agente copiloto v2 |
+| [`frontend/`](frontend/README.md) | Interfaz React: soporte público y panel administrativo |
+| `docs/` | Informes, planes y presentación |
+
+### Ejecutar el proyecto completo
+
+Requisitos: Python 3.12, Node 20 y [Ollama](https://ollama.com) en ejecución con `ollama pull qwen2.5:3b`. Primero seguir [Instalación](#instalación) y [Preparación y particiones](#preparación-y-particiones), y generar el modelo v4 (los datos y modelos no se versionan):
+
+```bash
+python -m src.data.build_customer_splits --complaints data/templates/customer_complaints_draft.csv \
+  --output-dir data/processed/model_customers_v4
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m src.models.compare \
+  --data-dir data/processed/model_customers_v4 --output-dir artifacts/comparison_customers_v4 \
+  --grouped-cv --fold-accents
+python -m src.data.dataset_stats --data-dir data/processed/model_customers_v4 \
+  --output-dir artifacts/comparison_customers_v4
+```
+
+Después, en dos terminales:
+
+```bash
+# API (desde backend/)
+ADMIN_PASSWORD='elige-una-contraseña' PYTHONPATH=.. ../.venv312/bin/python -m uvicorn api.main:app --port 8000
+
+# Interfaz (desde frontend/)
+npm ci && npm run dev
+```
+
+Abrir `http://127.0.0.1:5173/soporte` y `http://127.0.0.1:5173/admin/agente`.
 
 ## Datos
 
@@ -86,7 +121,7 @@ La referencia lee `train.csv` y `validation.csv` y escribe el pipeline y sus mé
 
 La mejora de [`src/models/predict_cli.py`](src/models/predict_cli.py) permite elegir uno o varios modelos, inspeccionar sus probabilidades por área y explicar los pasos de preprocesamiento del mensaje. Antes, el comando solo cargaba la referencia `baseline` y mostraba el área sugerida.
 
-Para elegir otro pipeline ya entrenado, usar `--model`. En PowerShell, desde la carpeta `clasificador-tickets-nlp`, ejecutar con el entorno Python 3.12 del proyecto:
+Para elegir otro pipeline ya entrenado, usar `--model`. En PowerShell, desde la raíz del repositorio, ejecutar con el entorno Python 3.12 del proyecto:
 
 ```powershell
 .\.venv312\Scripts\python.exe -m src.models.predict_cli --model artifacts/comparison_customers/pipeline.joblib
@@ -134,7 +169,7 @@ También se realizó una prueba manual con `artifacts/comparison_customers/pipel
 
 | Mensaje o situación | Acción |
 |---|---|
-| `ModuleNotFoundError: No module named 'src'` | Ejecutar desde `clasificador-tickets-nlp`, no desde el backend. Si estás en `clasificador-backend`, usar `cd ..\clasificador-tickets-nlp`. |
+| `ModuleNotFoundError: No module named 'src'` | Ejecutar desde la raíz del repositorio. Si estás en `backend`, usar `cd ..`. |
 | Se ejecuta `C:\Python314\python.exe` u otro Python global | Usar explícitamente `.\.venv312\Scripts\python.exe` (Python 3.12). |
 | No se encontró el modelo | Comprobar la ruta con `Test-Path` y generar u obtener el `.joblib` correspondiente. No basta con descargar el código del repositorio. |
 | Se requiere un pipeline entrenado | Elegir un artefacto con los pasos `tfidf` y `classifier`, tokenizador con trazas y clasificador con `predict_proba`. |
@@ -236,7 +271,7 @@ Las pruebas abarcan el procesamiento, la comparación, las particiones y la audi
 - Diapositivas en [PDF](docs/PRESENTACION.pdf) y [HTML interactivo](docs/PRESENTACION.html), disponibles sin conexión.
 - [Cierre de entrega](docs/ENTREGA.md): revisión del PR documental y publicación coordinada de `entrega-final` después de integrarlo en `main`.
 
-El docente aprobó usar varios repositorios, según la confirmación del equipo. Los componentes actuales son NLP, backend y frontend, alojados por separado en `topicos-proyecto`.
+NLP, backend y frontend están reunidos en este repositorio, conservando el historial de commits de los tres repositorios originales de `topicos-proyecto`.
 
 ## Mejoras futuras
 

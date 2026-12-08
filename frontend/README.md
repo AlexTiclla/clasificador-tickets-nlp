@@ -12,7 +12,7 @@ Interfaz React con dos partes:
   - **Métricas del modelo:** por qué se eligió el modelo. Comparación de Naive Bayes, Regresión Logística y KNN, matriz de confusión real vs. predicho, precisión, recall, F1 y soporte por clase, distribución de clases, tamaños de entrenamiento y prueba, y longitud de los textos.
   - **Laboratorio NLP:** clasifica un mensaje sin crear un ticket y muestra cada paso del preprocesamiento.
 
-Requiere que la API de `../clasificador-backend` esté ejecutándose en `127.0.0.1:8000` con `ADMIN_PASSWORD` definida (ver su README).
+Requiere que la API de `../backend` esté ejecutándose en `127.0.0.1:8000` con `ADMIN_PASSWORD` definida (ver su README).
 
 ```bash
 npm ci

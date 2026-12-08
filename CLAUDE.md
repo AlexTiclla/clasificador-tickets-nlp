@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Clasificador académico (en español) de solicitudes de **clientes** hacia seis áreas: Soporte TI, Finanzas, Ventas, Marketing, Atención al Cliente, Logística. Este repo es la parte de datos, NLP y modelos; la documentación y los mensajes del proyecto están en español, y conviene mantenerlo así. El [README.md](README.md) tiene el detalle de datos, resultados y pendientes; `docs/` tiene alcance, requisitos y arquitectura.
 
-Los repos hermanos `../clasificador-backend` (FastAPI) y `../clasificador-frontend` (Vite/React) consumen este código: el backend **importa `src/nlp` y carga por defecto `artifacts/comparison_customers_v3/pipeline.joblib`** de aquí, configurable con `MODEL_DIR`. Regla central: el pipeline serializado (normalización + TF-IDF + clasificador) es la única fuente de la lógica NLP; nunca duplicarla en el backend. Cambiar `src/nlp/preprocessing.py` o el formato del artefacto afecta a ambos repos.
+Es un monorepositorio: los datos, NLP y modelos están en la raíz, `backend/` (FastAPI) y `frontend/` (Vite/React) consumen ese código. El backend **importa `src/nlp` y carga por defecto `artifacts/comparison_customers_v4/pipeline.joblib`**, configurable con `MODEL_DIR`. Regla central: el pipeline serializado (normalización + TF-IDF + clasificador) es la única fuente de la lógica NLP; nunca duplicarla en el backend. Cambiar `src/nlp/preprocessing.py` o el formato del artefacto afecta al backend. Las pruebas se ejecutan por separado: desde la raíz (NLP) y desde `backend/` con `PYTHONPATH=..`.
 
 ## Comandos
 
@@ -64,4 +64,4 @@ Reglas a respetar:
 
 Una rama por funcionalidad (`feature/...`) y PR a `main`; commits con prefijo convencional en español (`feat(nlp): ...`, `docs: ...`). Mantener [CONTRIBUCIONES.md](CONTRIBUCIONES.md) alineado con la historia real de GitHub (no atribuir aportes inexistentes).
 
-El equipo confirmó la aprobación docente para usar varios repositorios. El informe, la declaración de asistencia de IA, las diapositivas y el procedimiento para publicar `entrega-final` están enlazados en [docs/ENTREGA.md](docs/ENTREGA.md). La etiqueta se publica después de integrar el PR de cierre documental.
+El informe, la declaración de asistencia de IA, las diapositivas y el procedimiento para publicar `entrega-final` están enlazados en [docs/ENTREGA.md](docs/ENTREGA.md). La etiqueta se publica después de integrar el PR de cierre documental.

@@ -21,11 +21,9 @@ El entrenamiento guarda un **pipeline completo de transformación y clasificaci�
 
 ## Organización en GitHub
 
-El workspace local separa tres repositorios Git: `clasificador-tickets-nlp` (datos y modelos), `clasificador-backend` (API) y `clasificador-frontend` (interfaz). El backend importa el código NLP y carga sus artefactos desde `clasificador-tickets-nlp`, sin duplicar el pipeline.
+Es un monorepositorio: datos y modelos en la raíz, la API en `backend/` y la interfaz en `frontend/`. El backend importa el código NLP y carga sus artefactos desde la raíz, sin duplicar el pipeline. Se creó incorporando el historial de los tres repositorios originales de `topicos-proyecto`.
 
-Los tres repositorios pertenecen a `topicos-proyecto`. Los aportes por integrante y sus enlaces verificables están en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md). Las capas del diagrama representan rutas y responsabilidades lógicas, y no repositorios adicionales.
-
-**Organización aprobada:** aunque la consigna propone un solo repositorio, el equipo confirmó la aprobación del docente para usar varios. [ENTREGA.md](ENTREGA.md) documenta cómo identificar las versiones coordinadas.
+Los aportes por integrante y sus enlaces verificables están en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md).
 
 ## Estructura lógica
 ```text
@@ -37,8 +35,8 @@ src/nlp/
 src/models/
 artifacts/
 tests/
-../clasificador-backend/api/
-../clasificador-frontend/
+backend/api/
+frontend/
 docs/
 README.md
 CONTRIBUCIONES.md
@@ -55,7 +53,7 @@ Los datos crudos, procesados y artefactos son locales y están excluidos de Git;
 
 ## API implementada
 
-El backend (`clasificador-backend`) carga el pipeline de `MODEL_DIR` (por defecto `artifacts/comparison_customers_v3`) y verifica su huella SHA-256 en cada solicitud; si falta o cambió, responde 503.
+El backend (`backend/`) carga el pipeline de `MODEL_DIR` (por defecto `artifacts/comparison_customers_v4`) y verifica su huella SHA-256 en cada solicitud; si falta o cambió, responde 503.
 
 - `GET /health`, `POST /public/tickets` (públicos).
 - `POST /predict`, `GET /metrics`, `GET /metrics/models`, `GET /metrics/dataset`, `GET /metrics/test` (administrador).
