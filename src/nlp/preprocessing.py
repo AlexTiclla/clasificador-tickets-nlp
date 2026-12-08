@@ -13,6 +13,14 @@ URL = re.compile(r'(?i)\b(?:https?://|www\.)\S+')
 TOKEN = re.compile(r'[^\W_]+', re.UNICODE)
 
 
+def fold_token(token: str) -> str:
+    """Pliega tildes y diacríticos (incluyendo ñ → n) usando NFKD sin marcas Mn."""
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', token) if unicodedata.category(ch) != 'Mn').strip()
+
+
+SPANISH_STOP_WORDS_FOLDED = frozenset(fold_token(w) for w in SPANISH_STOP_WORDS)
+
+
 def normalize(text: str) -> str:
     """Normaliza Unicode y minúsculas; elimina URL, puntuación y emojis; conserva tildes y dígitos."""
     if not isinstance(text, str):
@@ -23,11 +31,12 @@ def normalize(text: str) -> str:
 class SpanishTokenizer:
     """Tokenizador serializable de TF-IDF; carga el modelo de spaCy solo al lematizar."""
 
-    def __init__(self, method: str = 'stemming', remove_stopwords: bool = True):
+    def __init__(self, method: str = 'stemming', remove_stopwords: bool = True, fold_accents: bool = False):
         if method not in ('stemming', 'lemmatization'):
             raise ValueError('method debe ser stemming o lemmatization')
         self.method = method
         self.remove_stopwords = remove_stopwords
+        self.fold_accents = bool(fold_accents)
         self._nlp = None
         self._stemmer = SpanishStemmer()
 
@@ -35,6 +44,11 @@ class SpanishTokenizer:
         state = self.__dict__.copy()
         state['_nlp'] = None
         return state
+
+    def __setstate__(self, state):
+        # Compatibilidad con artefactos v3 serializados sin `fold_accents`
+        state.setdefault('fold_accents', False)
+        self.__dict__.update(state)
 
     def _lemmatize(self, tokens: list[str]) -> list[str]:
         if not tokens:
@@ -52,12 +66,22 @@ class SpanishTokenizer:
     def trace(self, text: str) -> dict:
         normalized = normalize(text)
         tokens = normalized.split()
-        removed = [t for t in tokens if self.remove_stopwords and t in SPANISH_STOP_WORDS]
-        kept = [t for t in tokens if not self.remove_stopwords or t not in SPANISH_STOP_WORDS]
-        transformed = ([self._stemmer.stem(t) for t in kept] if self.method == 'stemming'
-                       else self._lemmatize(kept))
+        if self.fold_accents:
+            removed = [t for t in tokens if self.remove_stopwords and fold_token(t) in SPANISH_STOP_WORDS_FOLDED]
+            kept = [t for t in tokens if not self.remove_stopwords or fold_token(t) not in SPANISH_STOP_WORDS_FOLDED]
+        else:
+            removed = [t for t in tokens if self.remove_stopwords and t in SPANISH_STOP_WORDS]
+            kept = [t for t in tokens if not self.remove_stopwords or t not in SPANISH_STOP_WORDS]
+        raw_transformed = ([self._stemmer.stem(t) for t in kept] if self.method == 'stemming'
+                           else self._lemmatize(kept))
+        if self.fold_accents:
+            folded = [fold_token(t) for t in raw_transformed]
+            transformed = folded
+        else:
+            folded = None
+            transformed = raw_transformed
         return {'normalized': normalized, 'tokens': tokens, 'stopwords_removed': removed,
-                'tokens_kept': kept, 'tokens_transformed': transformed}
+                'tokens_kept': kept, 'tokens_transformed': transformed, 'tokens_folded': folded}
 
     def __call__(self, text: str) -> list[str]:
         return self.trace(text)['tokens_transformed']

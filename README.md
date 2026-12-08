@@ -231,6 +231,7 @@ Las pruebas abarcan el procesamiento, la comparación, las particiones y la audi
 ## Documentación y entrega
 
 - [Informe técnico](docs/INFORME_TECNICO.md): problema, dataset, decisiones, resultados, arquitectura y asistencia de IA.
+- [Agente IA de Triaje y Asignación — Plan](docs/001-agente-triaje-admin/PLAN_AGENTE_TRIAJE_ADMIN.md) e [Informe técnico del agente](docs/001-agente-triaje-admin/INFORME_AGENTE.md): diseño, patrones agénticos (`Router`, `Tool use`, `Human in the loop`), configuración de Ollama local (`qwen2.5:3b`) y matriz de pruebas reproducibles.
 - [Contribuciones](CONTRIBUCIONES.md): Alvaro, AlexTiclla y juanse8202, según los autores reales de Git y sus commits/PR.
 - Diapositivas en [PDF](docs/PRESENTACION.pdf) y [HTML interactivo](docs/PRESENTACION.html), disponibles sin conexión.
 - [Cierre de entrega](docs/ENTREGA.md): revisión del PR documental y publicación coordinada de `entrega-final` después de integrarlo en `main`.
