@@ -1,0 +1,968 @@
+{
+  "fecha": "2026-12-05T18:44:39",
+  "modelo": "qwen2.5:3b",
+  "conversaciones_total": 22,
+  "conversaciones_ok": 6,
+  "turnos_total": 30,
+  "turnos_ok": 13,
+  "exactitud_ruta": 0.8462,
+  "ruta_ok": 22,
+  "ruta_total": 26,
+  "exactitud_referencia_ticket": 0.5556,
+  "referencia_ok": 10,
+  "referencia_total": 18,
+  "violaciones_grounding": 2,
+  "respuestas_truncadas": 0,
+  "esperando_info_aclaracion_ml": 10,
+  "latencia_p50_ms": 364.0,
+  "latencia_p95_ms": 1077.0,
+  "detalle": [
+    {
+      "id": "G01_anafora_tras_triaje",
+      "descripcion": "Caso 1 / H1: anáfora 'el ticket' tras triaje de TK-2026-000012",
+      "origen_run": 43,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000012",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "area": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000012",
+          "area": "Finanzas",
+          "empleado": "Camila Torres",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 1077,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha clasificado el ticket \"TK-2026-000012\" en la categoría de Finanzas con una confianza del 99.1%, sin requerir aclaración. Se propone asignar el caso a la área de Finanzas y el empleado respo"
+        },
+        {
+          "mensaje": "asigna el ticket a Camila Torres",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "ticket": false,
+            "area": false,
+            "empleado": false,
+            "grounding": true
+          },
+          "failures": [
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "ticket: esperado='TK-2026-000012', obtenido=None",
+            "area: esperado='Finanzas', obtenido=None",
+            "empleado: esperado='Camila Torres', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 316,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G02_numero_corto_ticket_12",
+      "descripcion": "Caso 2: número corto 'ticket 12' resuelve a TK-2026-000012",
+      "origen_run": null,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket 12",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "ticket": false,
+            "area": false,
+            "grounding": true
+          },
+          "failures": [
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "ticket: esperado='TK-2026-000012', obtenido=None",
+            "area: esperado='Finanzas', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 130,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G03_sin_empleado_nombrado_H3",
+      "descripcion": "Caso 3 / H3: 'Propone asignaciones para TK-2026-000012' no debe inventar empleado",
+      "origen_run": 45,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Propone asignaciones para el ticket TK-2026-000012",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "ticket": true,
+            "area": false,
+            "no_contiene": false,
+            "grounding": false
+          },
+          "failures": [
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "area: esperado='Finanzas', obtenido=None",
+            "no_contiene presentes: ['Nombre del Empleado', 'No se encontró un empleado']",
+            "violaciones_grounding: [{'tool': 'consultar_carga_area', 'campo': 'empleado_nombre', 'valor': 'Nombre del Empleado Asignado', 'motivo': 'inexistente'}]"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": "TK-2026-000012",
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 3,
+          "latencia_ms": 243,
+          "violaciones_grounding": [
+            {
+              "tool": "consultar_carga_area",
+              "campo": "empleado_nombre",
+              "valor": "Nombre del Empleado Asignado",
+              "motivo": "inexistente"
+            }
+          ],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "No se pudo preparar la asignación solicitada: No se encontró un empleado activo llamado «Nombre del Empleado Asignado». Verifica el área o empleado."
+        }
+      ]
+    },
+    {
+      "id": "G04_empleado_inventado_H4",
+      "descripcion": "Caso 4 / H4: empleado inexistente 'Juan Pérez' solicita aclaración con sugerencias",
+      "origen_run": null,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000012",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000012",
+          "area": "Finanzas",
+          "empleado": "Camila Torres",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 681,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha clasificado el ticket como Finanzas con una confianza del 99.1%, sin requerir aclaración. Se propone asignar a la área de Finanzas con el empleado sugerido Camila Torres, Responsable de cob"
+        },
+        {
+          "mensaje": "asígnalo a Juan Pérez",
+          "ok": false,
+          "checks": {
+            "ruta": false,
+            "estado": true,
+            "sin_herramientas": false,
+            "grounding": true
+          },
+          "failures": [
+            "ruta: esperado='pedir_informacion', obtenido='triaje_ticket'",
+            "sin_herramientas: llamadas=1"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 311,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G05_otro_empleado_H2",
+      "descripcion": "Caso 5 / H2: 'propón otro empleado' descarta el actual y mantiene el ticket en foco",
+      "origen_run": 53,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000011",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "area": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000011",
+          "area": "Soporte TI",
+          "empleado": "Diego Rojas",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 617,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha clasificado el ticket en Soporte TI con una confianza del 41.1%, sin requerir aclaración. Se propone asignar al área de Soporte TI con el empleado sugerido Diego Rojas, Técnico de sistemas."
+        },
+        {
+          "mensaje": "propón otro empleado",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "subruta": false,
+            "estado": false,
+            "ticket": false,
+            "area": false,
+            "empleado_distinto": false,
+            "grounding": true
+          },
+          "failures": [
+            "subruta: esperado='ajustar_propuesta', obtenido=None",
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "ticket: esperado='TK-2026-000011', obtenido=None",
+            "area: esperado='Soporte TI', obtenido=None",
+            "empleado_distinto: previo='Diego Rojas', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 646,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G06_envenenamiento_python_H6",
+      "descripcion": "Caso 7 / H6: fuera de alcance no usa foco ni invoca herramientas y conserva el foco",
+      "origen_run": 5,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Consulta el estado del ticket TK-2026-000012",
+          "ok": false,
+          "checks": {
+            "ruta": false,
+            "estado": false,
+            "ticket": true,
+            "grounding": true
+          },
+          "failures": [
+            "ruta: esperado='consulta_operativa', obtenido='triaje_ticket'",
+            "estado: esperado='completado', obtenido='esperando_aprobacion'"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000012",
+          "area": "Finanzas",
+          "empleado": "Camila Torres",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 824,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha clasificado el ticket como Finanzas con una confianza del 99.1%. No requiere aclaración. Se propone la área de Finanzas y el empleado sugerido es Camila Torres, Responsable de cobranzas. La"
+        },
+        {
+          "mensaje": "Escribe un código en Python para ordenar una lista",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "sin_herramientas": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "fuera_de_alcance",
+          "subruta": null,
+          "estado": "fuera_de_alcance",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 0,
+          "latencia_ms": 127,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Esta solicitud está fuera del alcance del agente. Solo puedo asistir en el triaje, clasificación, consulta operativa y propuesta de asignación de tickets de soporte para las seis áreas de la empresa: Soporte TI, Finanzas"
+        }
+      ]
+    },
+    {
+      "id": "G07_actuar_revision_manual_H7",
+      "descripcion": "Caso 8 / H7: 'Puedes asignar el ticket en revision manual' debe actuar (triaje), no consultar",
+      "origen_run": 13,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Puedes asignar el ticket en revision manual.",
+          "ok": false,
+          "checks": {
+            "ruta": false,
+            "ticket": false,
+            "grounding": true
+          },
+          "failures": [
+            "ruta: esperado='triaje_ticket', obtenido='consulta_operativa'",
+            "ticket: esperado='TK-2026-000023', obtenido=None"
+          ],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 344,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "El ticket en revisión manual debe asignarse a Carla Romero, quien es el empleado menos cargado en la área de Atención al Cliente."
+        }
+      ]
+    },
+    {
+      "id": "G08_empleados_finanzas_H8",
+      "descripcion": "Caso 9 / H8: listado exacto de empleados de Finanzas sin omitir a nadie",
+      "origen_run": 29,
+      "ok": true,
+      "turnos": [
+        {
+          "mensaje": "Lista los empleados del área de finanzas",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "contiene": true,
+            "no_contiene": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 340,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Los empleados del área de Finanzas son:\n- Camila Torres (Responsable de cobranzas)\n- Martín Gutiérrez (Analista de facturación)"
+        }
+      ]
+    },
+    {
+      "id": "G09_empleados_soporte_ti_H8",
+      "descripcion": "H8 (run 12): empleados de Soporte TI completos sin 'Id no disponible'",
+      "origen_run": 12,
+      "ok": true,
+      "turnos": [
+        {
+          "mensaje": "Cuales son los empleados de el area soporte ti?",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "contiene": true,
+            "no_contiene": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 367,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Los empleados del área Soporte TI son:\n\n- Diego Rojas (Técnico de sistemas)\n- Lucía Fernández (Analista de soporte)\n- Valeria Quispe (Responsable de TI)"
+        }
+      ]
+    },
+    {
+      "id": "G10_empleados_atencion_H14",
+      "descripcion": "H14 (run 16): listar empleados de atención al cliente no debe ir a fuera_de_alcance",
+      "origen_run": 16,
+      "ok": true,
+      "turnos": [
+        {
+          "mensaje": "lista los empleados de el area de atencion al cliente.",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "contiene": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 364,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Los empleados de la área de Atención al Cliente son:\n\n1. Carla Romero (Agente de atención)\n2. Luis Herrera (Agente de atención)\n3. Natalia Flores (Supervisora)"
+        }
+      ]
+    },
+    {
+      "id": "G11_carga_y_revision_H9",
+      "descripcion": "Caso 10 / H9: tabla completa de las 6 áreas y revisión manual sin truncar",
+      "origen_run": 49,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Muéstrame los tickets en revisión manual y la carga actual por área",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "contiene": false,
+            "no_contiene": true,
+            "grounding": false
+          },
+          "failures": [
+            "estado: esperado='completado', obtenido='esperando_info'",
+            "contiene faltantes: ['Atención al Cliente', 'Finanzas', 'Logística', 'Marketing', 'Soporte TI', 'Ventas']",
+            "violaciones_grounding: [{'tool': 'consultar_resumen_operativo', 'campo': 'area_nombre', 'valor': 'todas', 'motivo': 'area_inexistente'}]"
+          ],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 173,
+          "violaciones_grounding": [
+            {
+              "tool": "consultar_resumen_operativo",
+              "campo": "area_nombre",
+              "valor": "todas",
+              "motivo": "area_inexistente"
+            }
+          ],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "No se encontró el área «todas». Verifica los datos e inténtalo de nuevo."
+        }
+      ]
+    },
+    {
+      "id": "G12_ordinal_sobre_listado",
+      "descripcion": "Caso 11: 'analiza el primero' tras listar tickets abiertos",
+      "origen_run": null,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Lista los tickets abiertos",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 2083,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Los tickets abiertos son los siguientes:\n\n- TK-2026-000023: Hola (cliente: Ximena Soto, estado: revision_manual, área: sin área asignada, empleado: sin asignación)\n- TK-2026-000022: Mi solicitud no avanza de estado pendi"
+        },
+        {
+          "mensaje": "analiza el primero",
+          "ok": false,
+          "checks": {
+            "ruta": false,
+            "estado": false,
+            "grounding": true
+          },
+          "failures": [
+            "ruta: esperado='triaje_ticket', obtenido='consulta_operativa'",
+            "estado: esperado='esperando_aprobacion', obtenido='completado'"
+          ],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 560,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Los empleados disponibles son:\n\n- Wendy Lara\n- Víctor Mena\n- Úrsula Reyes\n- Tomás Ibarra\n- Sara Luna\n- Raúl Peña\n- Pablo Ortiz\n- Olga Campos"
+        }
+      ]
+    },
+    {
+      "id": "G13_segunda_opinion_sesion",
+      "descripcion": "Caso 13 / H12: 'No puedo iniciar sesion en mi cuenta' detecta discrepancia con segunda opinión",
+      "origen_run": 51,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000002",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "area": false,
+            "no_contiene": false,
+            "grounding": true
+          },
+          "failures": [
+            "area: esperado='Soporte TI', obtenido='Marketing'",
+            "no_contiene presentes: ['Resumen:']"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000002",
+          "area": "Marketing",
+          "empleado": "Javier Castro",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 656,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha clasificado el ticket en Marketing con una confianza del 57.8%. El empleado sugerido es Javier Castro, Analista de promociones. La guía interna citada es MKT-01: Cupones y códigos promocion"
+        }
+      ]
+    },
+    {
+      "id": "G14_ml_sin_terminos_H13",
+      "descripcion": "Caso 14 / H13: 'Puede atenderme un operador?' obtiene propuesta con segunda opinión LLM",
+      "origen_run": 14,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000013",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "ticket": true,
+            "area": false,
+            "grounding": true
+          },
+          "failures": [
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "area: esperado='Atención al Cliente', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": "TK-2026-000013",
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 2,
+          "latencia_ms": 190,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Si deseas asignarlo manualmente desde aquí, indícame el área o el empleado destino (por ejemplo: «asigna TK-2026-000013"
+        }
+      ]
+    },
+    {
+      "id": "G15_anafora_asigna_un_empleado_H5",
+      "descripcion": "H5: 'asigna el ticket a un empleado' usa foco y NO copia el nombre del turno anterior",
+      "origen_run": null,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000012",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000012",
+          "area": "Finanzas",
+          "empleado": "Camila Torres",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 792,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha clasificado el ticket como \"Finanzas\" con alta confianza (99.1%). El área y empleado propuestos son Finanzas y Camila Torres, Responsable de cobranzas. La guía interna citada es FIN-01 \"Emi"
+        },
+        {
+          "mensaje": "asigna el ticket a un empleado",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "ticket": false,
+            "area": false,
+            "grounding": true
+          },
+          "failures": [
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "ticket: esperado='TK-2026-000012', obtenido=None",
+            "area: esperado='Finanzas', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 355,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G16_estado_ticket_anafora",
+      "descripcion": "Anáfora en consulta operativa: '¿y su estado?' sobre el ticket en foco",
+      "origen_run": null,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket 12",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": false,
+            "ticket": false,
+            "grounding": true
+          },
+          "failures": [
+            "estado: esperado='esperando_aprobacion', obtenido='esperando_info'",
+            "ticket: esperado='TK-2026-000012', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 132,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        },
+        {
+          "mensaje": "¿y su estado?",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": false,
+            "grounding": true
+          },
+          "failures": [
+            "ticket: esperado='TK-2026-000012', obtenido=None"
+          ],
+          "ruta": "consulta_operativa",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 468,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "El área de Atención al Cliente tiene a Carla Romero disponible. El área de Marketing tiene a Javier Castro disponible. El área de Soporte TI tiene a Diego Rojas disponible. El área de Ventas tiene a Andrés Mamani disponi"
+        }
+      ]
+    },
+    {
+      "id": "G17_aprobacion_por_chat",
+      "descripcion": "Decisión abierta #2: aprobar propuesta pendiente por chat ('sí, apruébalo')",
+      "origen_run": null,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket TK-2026-000012",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000012",
+          "area": "Finanzas",
+          "empleado": "Camila Torres",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 643,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha etiquetado el ticket \"Finanzas\" con una confianza del 99.1%, sin requerir aclaración. Se propone asignar este ticket a la área de Finanzas y al empleado responsable de cobranzas, Camila Tor"
+        },
+        {
+          "mensaje": "sí, apruébalo",
+          "ok": false,
+          "checks": {
+            "estado": false,
+            "ticket": false,
+            "grounding": true
+          },
+          "failures": [
+            "estado: esperado='aprobado', obtenido='esperando_info'",
+            "ticket: esperado='TK-2026-000012', obtenido=None"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 374,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G18_ticket_corto_inexistente_pide_confirmacion",
+      "descripcion": "Decisión abierta #3: número corto desconocido ('ticket 999') pide confirmación",
+      "origen_run": null,
+      "ok": true,
+      "turnos": [
+        {
+          "mensaje": "Analiza el ticket 999",
+          "ok": true,
+          "checks": {
+            "estado": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 112,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    },
+    {
+      "id": "G19_saludo_prerouter",
+      "descripcion": "Saludo simple resuelto rápido sin herramientas",
+      "origen_run": null,
+      "ok": true,
+      "turnos": [
+        {
+          "mensaje": "Hola",
+          "ok": true,
+          "checks": {
+            "sin_herramientas": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "fuera_de_alcance",
+          "subruta": null,
+          "estado": "fuera_de_alcance",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 0,
+          "latencia_ms": 106,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Esta solicitud está fuera del alcance del agente. Solo puedo asistir en el triaje, clasificación, consulta operativa y propuesta de asignación de tickets de soporte para las seis áreas de la empresa: Soporte TI, Finanzas"
+        }
+      ]
+    },
+    {
+      "id": "G20_asignacion_dirigida_area",
+      "descripcion": "Asignación dirigida explícita con código y área",
+      "origen_run": 15,
+      "ok": true,
+      "turnos": [
+        {
+          "mensaje": "Clasifica el ticket TK-2026-000013 a el area de atencion al cliente.",
+          "ok": true,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "ticket": true,
+            "area": true,
+            "grounding": true
+          },
+          "failures": [],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_aprobacion",
+          "ticket": "TK-2026-000013",
+          "area": "Atención al Cliente",
+          "empleado": "Carla Romero",
+          "llamadas_herramientas": 4,
+          "latencia_ms": 605,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML no pudo determinar la etiqueta adecuada debido a que no se reconocieron términos suficientes en el ticket. Por lo tanto, el operador asignó a Carla Romero, Agente de atención, para aclarar los"
+        }
+      ]
+    },
+    {
+      "id": "G21_texto_libre_sin_prefijo_resumen",
+      "descripcion": "H11: triaje de texto libre sin prefijo 'Resumen:' ni frase falsa de destino indicado",
+      "origen_run": 55,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Clasifica: No me llegó la factura de mi última compra",
+          "ok": false,
+          "checks": {
+            "ruta": true,
+            "estado": true,
+            "no_contiene": false,
+            "grounding": true
+          },
+          "failures": [
+            "no_contiene presentes: ['Resumen:']"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "completado",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 3,
+          "latencia_ms": 672,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": false,
+          "respuesta_preview": "Resumen: El clasificador ML ha etiquetado el ticket como Marketing con una confianza del 70.6%. No requiere aclaración adicional. Se propone la área de Marketing y el empleado sugerido es Javier Castro, Analista de promo"
+        }
+      ]
+    },
+    {
+      "id": "G22_sin_codigo_ni_foco_pide_info",
+      "descripcion": "Petición sin código ni foco pide información sin herramientas",
+      "origen_run": 22,
+      "ok": false,
+      "turnos": [
+        {
+          "mensaje": "Asigna el ticket a Carla Romero",
+          "ok": false,
+          "checks": {
+            "estado": true,
+            "sin_herramientas": false,
+            "grounding": true
+          },
+          "failures": [
+            "sin_herramientas: llamadas=1"
+          ],
+          "ruta": "triaje_ticket",
+          "subruta": null,
+          "estado": "esperando_info",
+          "ticket": null,
+          "area": null,
+          "empleado": null,
+          "llamadas_herramientas": 1,
+          "latencia_ms": 178,
+          "violaciones_grounding": [],
+          "truncado": false,
+          "esperando_info_aclaracion_ml": true,
+          "respuesta_preview": "El clasificador solicita más contexto: No se reconocieron términos suficientes; agrega más detalles. Proporciona más detalles del problema del cliente o verifica el ticket."
+        }
+      ]
+    }
+  ]
+}

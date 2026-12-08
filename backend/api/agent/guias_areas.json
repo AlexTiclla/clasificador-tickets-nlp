@@ -1,0 +1,235 @@
+[
+  {
+    "codigo": "TI-01",
+    "area": "Soporte TI",
+    "titulo": "Acceso y restablecimiento de credenciales",
+    "palabras_clave": [
+      "acceso", "acceder", "sesion", "iniciar", "contrasena", "clave", "bloqueo", "cuenta",
+      "login", "usuario", "token", "autenticacion", "ingresar", "entrar",
+      "registrarme", "registro", "olvidado", "olvide", "recuerdo"
+    ],
+    "pasos": [
+      "Verificar identidad del cliente y correo registrado en la cuenta.",
+      "Comprobar si la cuenta presenta bloqueos por intentos fallidos o expiracion de clave.",
+      "Enviar enlace de restablecimiento y confirmar acceso exitoso."
+    ],
+    "datos_a_verificar": [
+      "Correo de acceso registrado",
+      "Dispositivo o navegador utilizado",
+      "Mensaje exacto de error al iniciar sesion"
+    ]
+  },
+  {
+    "codigo": "TI-02",
+    "area": "Soporte TI",
+    "titulo": "Errores técnicos de aplicación o plataforma",
+    "palabras_clave": [
+      "error", "fallo", "aplicacion", "app", "cierra", "cuelga", "pantalla", "oscura",
+      "sistema", "bug", "plataforma", "carga", "servidor", "lento", "caido",
+      "pagina", "web", "funciona", "seccion"
+    ],
+    "pasos": [
+      "Reproducir la incidencia con la version de la aplicacion y sistema operativo reportados.",
+      "Revisar registros de error recientes y descartar mantenimiento programado.",
+      "Escalar al responsable de TI si impacta a multiples usuarios o impide operar."
+    ],
+    "datos_a_verificar": [
+      "Version de la aplicacion o navegador",
+      "Hora aproximada del fallo",
+      "Pasos previos al error o captura de pantalla"
+    ]
+  },
+  {
+    "codigo": "FIN-01",
+    "area": "Finanzas",
+    "titulo": "Emisión y reenvío de facturas",
+    "palabras_clave": [
+      "factura", "facturas", "comprobante", "recibo", "boleta", "fiscal", "nit", "ruc",
+      "datos", "reenvio", "descargar", "pdf", "facturacion", "compra", "reporte"
+    ],
+    "pasos": [
+      "Localizar el pago confirmado y validar los datos fiscales registrados por el cliente.",
+      "Verificar el estado de emision electronica del comprobante.",
+      "Reenviar la factura al correo registrado o emitir nota de rectificacion si corresponde."
+    ],
+    "datos_a_verificar": [
+      "Numero de pedido o transaccion",
+      "Fecha de compra",
+      "Nombre o razon social y documento fiscal"
+    ]
+  },
+  {
+    "codigo": "FIN-02",
+    "area": "Finanzas",
+    "titulo": "Cobros duplicados y solicitudes de reembolso",
+    "palabras_clave": [
+      "cobro", "duplicado", "reembolso", "devolucion", "cargo", "tarjeta",
+      "pago", "doble", "descuento", "debito", "banco", "anular", "credito"
+    ],
+    "pasos": [
+      "Contrastar los movimientos en pasarela de pagos para diferenciar retencion temporal de cobro efectivo.",
+      "Confirmar si existe duplicidad o cancelacion elegible para devolucion.",
+      "Iniciar el reembolso al medio de pago original e informar el plazo bancario estimado."
+    ],
+    "datos_a_verificar": [
+      "Fecha y monto del cobro",
+      "Ultimos cuatro digitos del medio de pago",
+      "Comprobante o referencia bancaria"
+    ]
+  },
+  {
+    "codigo": "VEN-01",
+    "area": "Ventas",
+    "titulo": "Cotizaciones y licencias comerciales",
+    "palabras_clave": [
+      "cotizacion", "precio", "presupuesto", "licencia", "empresa", "corporativo",
+      "volumen", "tarifa", "propuesta", "comprar", "adquirir", "costo"
+    ],
+    "pasos": [
+      "Identificar volumen requerido, tipo de licencia y periodo de contratacion.",
+      "Preparar propuesta comercial segun lista de precios vigente y descuentos autorizados.",
+      "Agendar seguimiento comercial dentro de las proximas 24 horas habiles."
+    ],
+    "datos_a_verificar": [
+      "Cantidad de usuarios o unidades",
+      "Nombre de la empresa o cliente",
+      "Plazo estimado de contratacion"
+    ]
+  },
+  {
+    "codigo": "VEN-02",
+    "area": "Ventas",
+    "titulo": "Cambios de plan o contrataciones",
+    "palabras_clave": [
+      "plan", "suscripcion", "contratar", "upgrade", "cambiar", "renovar",
+      "renovacion", "servicio", "paquete", "mensual", "anual", "alta"
+    ],
+    "pasos": [
+      "Revisar el plan actual del cliente y la fecha de cierre del ciclo vigente.",
+      "Detallar diferencias de cobertura, precio y prorrateo del nuevo plan.",
+      "Confirmar aceptacion del cliente antes de activar el cambio de plan."
+    ],
+    "datos_a_verificar": [
+      "Plan actual y plan deseado",
+      "Correo titular de la suscripcion",
+      "Modalidad de facturacion mensual o anual"
+    ]
+  },
+  {
+    "codigo": "MKT-01",
+    "area": "Marketing",
+    "titulo": "Cupones y códigos promocionales",
+    "palabras_clave": [
+      "cupon", "codigo", "promocional", "descuento", "promo", "canjear",
+      "valido", "expirado", "aplicar", "voucher", "oferta"
+    ],
+    "pasos": [
+      "Validar vigencia, monto minimo y categorias elegibles del codigo promocional.",
+      "Comprobar si el cupon es de uso unico o exclusivo para cuentas nuevas.",
+      "Indicar condiciones de uso o emitir alternativa aprobada si hubo error de campana."
+    ],
+    "datos_a_verificar": [
+      "Codigo promocional exacto",
+      "Canal donde recibio el cupon",
+      "Productos o plan en el carrito"
+    ]
+  },
+  {
+    "codigo": "MKT-02",
+    "area": "Marketing",
+    "titulo": "Campañas y beneficios vigentes",
+    "palabras_clave": [
+      "campana", "beneficio", "promocion", "sorteo", "newsletter", "boletin",
+      "evento", "referidos", "puntos", "fidelidad", "anuncio", "publicidad"
+    ],
+    "pasos": [
+      "Consultar terminos y fechas de la campana activa mencionada por el cliente.",
+      "Confirmar si la cuenta cumple los requisitos de participacion o acumulacion de beneficios.",
+      "Informar los pasos para acceder al beneficio o gestionar la baja de comunicaciones si la solicita."
+    ],
+    "datos_a_verificar": [
+      "Nombre de la campana o beneficio",
+      "Fecha de participacion o registro",
+      "Correo asociado a comunicaciones"
+    ]
+  },
+  {
+    "codigo": "ATC-01",
+    "area": "Atención al Cliente",
+    "titulo": "Horarios, canales y orientación general",
+    "palabras_clave": [
+      "horario", "canal", "telefono", "sucursal", "informacion", "consulta",
+      "orientacion", "contacto", "atencion", "disponible", "ubicacion", "ayuda",
+      "operador", "humano", "atenderme", "atender", "atendido", "hablar", "alguien"
+    ],
+    "pasos": [
+      "Brindar informacion clara sobre horarios de atencion, canales oficiales y tiempos de respuesta.",
+      "Confirmar si la consulta requiere derivacion posterior a un area especializada.",
+      "Registrar en la nota cualquier dato adicional aportado por el cliente."
+    ],
+    "datos_a_verificar": [
+      "Motivo concreto de la consulta",
+      "Canal preferido de respuesta",
+      "Ciudad o sucursal de referencia si aplica"
+    ]
+  },
+  {
+    "codigo": "ATC-02",
+    "area": "Atención al Cliente",
+    "titulo": "Seguimiento de reclamos generales",
+    "palabras_clave": [
+      "reclamo", "queja", "seguimiento", "demora", "respuesta", "caso",
+      "experiencia", "servicio", "trato", "insatisfecho", "resolver",
+      "solicitud", "pendiente", "supervisor"
+    ],
+    "pasos": [
+      "Revisar el historial previo del cliente y tickets abiertos vinculados.",
+      "Acusar recibo con tono empatico y establecer un compromiso claro de seguimiento.",
+      "Coordinar con supervision si el reclamo supera el tiempo de respuesta esperado."
+    ],
+    "datos_a_verificar": [
+      "Codigo de seguimiento o caso previo",
+      "Resumen del incidente reportado",
+      "Fecha del primer contacto"
+    ]
+  },
+  {
+    "codigo": "LOG-01",
+    "area": "Logística",
+    "titulo": "Rastreo de pedidos y envíos",
+    "palabras_clave": [
+      "rastreo", "seguimiento", "guia", "envio", "pedido", "paquete",
+      "camino", "ubicacion", "transportista", "despacho", "estado"
+    ],
+    "pasos": [
+      "Consultar el numero de guia y el ultimo escaneo del operador logistico.",
+      "Confirmar direccion de entrega y telefono de contacto registrados.",
+      "Compartir estado actualizado del despacho y ventana estimada de entrega."
+    ],
+    "datos_a_verificar": [
+      "Numero de pedido o guia de envio",
+      "Direccion de entrega completa",
+      "Fecha estimada informada al comprar"
+    ]
+  },
+  {
+    "codigo": "LOG-02",
+    "area": "Logística",
+    "titulo": "Demoras o incidencias de entrega",
+    "palabras_clave": [
+      "demora", "retraso", "llego", "llega", "entregado", "danado", "incompleto",
+      "direccion", "perdido", "roto", "maltratado", "equivocado", "ausente",
+      "entrega", "destino", "producto", "avanza"
+    ],
+    "pasos": [
+      "Verificar si existio intento fallido de entrega, direccion incompleta o incidencia en transito.",
+      "Abrir reclamo con el operador de despacho y solicitar confirmacion de paradero o estado del paquete.",
+      "Informar al cliente el plazo de resolucion o reposicion segun politica de envios."
+    ],
+    "datos_a_verificar": [
+      "Numero de pedido",
+      "Fecha prometida de entrega",
+      "Detalle del faltante, dano o direccion correcta"
+    ]
+  }
+]
